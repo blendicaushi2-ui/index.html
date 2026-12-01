@@ -1,1 +1,550 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Friendship Investigation</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;background:linear-gradient(135deg,#7c3aed,#ec4899,#f97316)}.card{width:100%;max-width:500px;background:#fff;border-radius:24px;padding:28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)}.hidden{display:none}button{width:100%;border:none;border-radius:14px;padding:15px;margin-top:12px;font-size:16px;font-weight:bold;cursor:pointer}.primary{background:#3b82f6;color:#fff}.yes{background:#10b981;color:#fff}.no{background:#ef4444;color:#fff}.form-group{text-align:left;margin-top:18px}label{display:block;margin-bottom:6px;font-weight:bold}input,select,textarea{width:100%;padding:12px;border:2px solid #e5e7eb;border-radius:12px}textarea{min-height:100px}.emoji{font-size:60px;margin-bottom:15px}</style></head><body><div class="card" id="s1"><div class="emoji">🚨</div><h1>Friendship Emergency</h1><p>A serious issue has been detected. A hangout may be overdue.</p><button class="primary" onclick="go()">Start Investigation</button></div><div class="card hidden" id="s2"><div class="emoji">🤔</div><h2>Would you like to hang out?</h2><button id="yes" class="yes">YES ✅</button><button id="no" class="no">NO ❌</button><form id="f" class="hidden"><div class="form-group"><label>Day</label><select><option>Friday 🎉</option><option>Saturday 😎</option><option>Sunday ☕</option></select></div><div class="form-group"><label>Date</label><input type="date"></div><div class="form-group"><label>Time</label><input type="time"></div><div class="form-group"><label>Activity</label><select><option>☕ Coffee</option><option>🍔 Food</option><option>🎬 Movie</option><option>🎳 Bowling</option></select></div><button class="primary" type="submit">Submit</button></form></div><div class="card hidden" id="s3"><div class="emoji">🎉</div><h1>Application Approved!</h1><p>You have officially agreed to a hangout.</p><p style="margin-top:15px">📍 Location: To Be Announced By Organizer</p><p style="margin-top:15px">Article 3: The NO button was purely decorative.</p></div><script>function go(){s1.classList.add('hidden');s2.classList.remove('hidden')}yes.onclick=()=>{f.classList.remove('hidden');yes.style.display='none';no.style.display='none';};const msgs=['😏 Nice try','😂 Wrong answer','🙄 Be serious','🤝 Friendship required'];no.onclick=(e)=>{e.preventDefault();no.innerHTML=msgs[Math.floor(Math.random()*msgs.length)]};f.onsubmit=(e)=>{e.preventDefault();s2.classList.add('hidden');s3.classList.remove('hidden')}</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exclusive VIP Invitation</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:linear-gradient(
+135deg,
+#7c3aed,
+#ec4899,
+#f97316
+);
+}
+
+.card{
+width:100%;
+max-width:500px;
+background:white;
+border-radius:25px;
+padding:30px;
+box-shadow:0 20px 60px rgba(0,0,0,.2);
+text-align:center;
+animation:fadeIn .4s ease;
+}
+
+.hidden{
+display:none;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.emoji{
+font-size:70px;
+margin-bottom:15px;
+}
+
+h1{
+margin-bottom:15px;
+color:#111827;
+}
+
+p{
+color:#4b5563;
+line-height:1.6;
+margin-bottom:12px;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+margin-top:12px;
+}
+
+.yes{
+background:#10b981;
+color:white;
+}
+
+.no{
+background:#ef4444;
+color:white;
+position:relative;
+}
+
+.primary{
+background:#3b82f6;
+color:white;
+}
+
+input,
+select,
+textarea{
+width:100%;
+padding:12px;
+margin-top:8px;
+border:2px solid #e5e7eb;
+border-radius:12px;
+font-size:16px;
+}
+
+.form-group{
+text-align:left;
+margin-top:18px;
+}
+
+label{
+font-weight:600;
+display:block;
+margin-bottom:5px;
+}
+
+.activity-grid{
+display:grid;
+grid-template-columns:1fr;
+gap:10px;
+margin-top:20px;
+text-align:left;
+}
+
+.option{
+padding:12px;
+border:2px solid #ddd;
+border-radius:12px;
+cursor:pointer;
+}
+
+.option:hover{
+border-color:#ec4899;
+}
+
+.success{
+background:#ecfdf5;
+padding:15px;
+border-radius:15px;
+margin-top:15px;
+}
+
+.terms{
+margin-top:20px;
+background:#f3f4f6;
+padding:15px;
+border-radius:15px;
+text-align:left;
+}
+
+ul{
+padding-left:20px;
+margin-top:10px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+
+<div class="card" id="page1">
+
+<div class="emoji">🌟</div>
+
+<h1>Exclusive VIP Invitation</h1>
+
+<p>
+Congratulations.
+</p>
+
+<p>
+You have been selected to receive a highly exclusive invitation.
+</p>
+
+<p>
+Very few people ever receive this opportunity.
+</p>
+
+<p>
+Would you like to continue?
+</p>
+
+<button class="yes" onclick="showPage(2)">
+✅ YES
+</button>
+
+<button class="no" id="noBtn">
+❌ NO
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="card hidden" id="page2">
+
+<div class="emoji">😊</div>
+
+<h1>WAIT... WHAT?!</h1>
+
+<p>
+You actually clicked YES?
+</p>
+
+<p>
+I was honestly expecting you to say NO.
+</p>
+
+<p>
+This has never happened before.
+</p>
+
+<p>
+I didn't prepare for someone accepting this invitation so quickly.
+</p>
+
+<button class="primary" onclick="showPage(3)">
+OKAY, OKAY 😅
+</button>
+
+</div>
+
+<!-- FORM -->
+
+<form
+id="vipForm"
+action="https://formspree.io/f/mvkaezow"
+method="POST">
+
+<!-- PAGE 3 -->
+
+<div class="card hidden" id="page3">
+
+<div class="emoji">📅</div>
+
+<h1>VIP Reservation</h1>
+
+<div class="form-group">
+<label>Preferred Date</label>
+<input
+type="date"
+name="Preferred Date"
+required>
+</div>
+
+<div class="form-group">
+<label>Preferred Time</label>
+<input
+type="time"
+name="Preferred Time"
+required>
+</div>
+
+<button
+type="button"
+class="primary"
+onclick="showPage(4)">
+Confirm Reservation
+</button>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="card hidden" id="page4">
+
+<div class="emoji">🎯</div>
+
+<h1>VIP Experience Selection</h1>
+
+<p>
+Choose your preferred VIP experience:
+</p>
+
+<div class="activity-grid">
+
+<label class="option">
+<input type="radio"
+name="Activity"
+value="Coffee"
+required>
+☕ Coffee
+</label>
+
+<label class="option">
+<input type="radio"
+name="Activity"
+value="Drinks">
+🍻 Drinks
+</label>
+
+<label class="option">
+<input type="radio"
+name="Activity"
+value="Dinner">
+🍽️ Dinner
+</label>
+
+<label class="option">
+<input type="radio"
+name="Activity"
+value="Movie">
+🎬 Movie
+</label>
+
+<label class="option">
+<input type="radio"
+name="Activity"
+value="Bowling">
+🎳 Bowling
+</label>
+
+<label class="option">
+<input type="radio"
+name="Activity"
+value="Walk">
+🌆 Walk
+</label>
+
+<label class="option">
+<input type="radio"
+name="Activity"
+value="Surprise Event">
+🎉 Surprise Event
+</label>
+
+<label class="option">
+<input type="radio"
+name="Activity"
+value="Date">
+❤️ Date
+</label>
+
+<label class="option">
+<input
+type="radio"
+name="Activity"
+value="Custom"
+id="customOption">
+🎁 Custom Idea
+</label>
+
+</div>
+
+<div
+class="form-group hidden"
+id="customField">
+
+<label>
+Tell me your idea
+</label>
+
+<textarea
+name="Custom Idea"></textarea>
+
+</div>
+
+<button
+type="submit"
+class="primary">
+Submit Final Choice
+</button>
+
+</div>
+
+</form>
+
+<!-- PAGE 5 -->
+
+<div class="card hidden" id="page5">
+
+<div class="emoji">🥳</div>
+
+<h1>VIP Access Approved</h1>
+
+<div class="success">
+
+<p>✅ Reservation Confirmed</p>
+
+<p>✅ Experience Selected</p>
+
+<p>✅ VIP Status Activated</p>
+
+<p>
+📧 A VIP representative has been notified of your reservation.
+</p>
+
+<p>
+📍 Further details will be communicated by the organizer.
+</p>
+
+</div>
+
+<div class="terms">
+
+<h3>📜 Terms & Conditions</h3>
+
+<ul>
+<li>Participation is highly encouraged.</li>
+<li>Excuses are subject to review.</li>
+<li>The No button on Page 1 was included purely for decorative purposes.</li>
+<li>By reaching this page, you have accepted the possibility of having fun.</li>
+</ul>
+
+😄
+
+</div>
+
+</div>
+
+<script>
+
+function showPage(page){
+
+for(let i=1;i<=5;i++){
+
+const el=document.getElementById(
+'page'+i
+);
+
+if(el){
+el.classList.add('hidden');
+}
+
+}
+
+document
+.getElementById('page'+page)
+.classList.remove('hidden');
+}
+
+const noBtn =
+document.getElementById('noBtn');
+
+function moveButton(){
+
+const x =
+Math.random()*200-100;
+
+const y =
+Math.random()*150-75;
+
+noBtn.style.transform =
+`translate(${x}px, ${y}px)`;
+}
+
+noBtn.addEventListener(
+'mouseover',
+moveButton
+);
+
+noBtn.addEventListener(
+'touchstart',
+function(e){
+e.preventDefault();
+moveButton();
+}
+);
+
+document
+.getElementById('customOption')
+.addEventListener(
+'change',
+function(){
+
+document
+.getElementById('customField')
+.classList.remove('hidden');
+
+}
+);
+
+const radios =
+document.querySelectorAll(
+'input[name="Activity"]'
+);
+
+radios.forEach(r=>{
+
+r.addEventListener(
+'change',
+function(){
+
+if(
+this.value!=="Custom"
+){
+document
+.getElementById(
+'customField'
+)
+.classList.add(
+'hidden'
+);
+}
+
+}
+);
+
+});
+
+document
+.getElementById('vipForm')
+.addEventListener(
+'submit',
+function(e){
+
+e.preventDefault();
+
+const form =
+this;
+
+fetch(
+form.action,
+{
+method:'POST',
+body:new FormData(form),
+headers:{
+'Accept':
+'application/json'
+}
+}
+)
+.then(() => {
+
+showPage(5);
+
+form.reset();
+
+})
+.catch(() => {
+
+alert(
+'Something went wrong. Please try again.'
+);
+
+});
+
+}
+);
+
+</script>
+
+</body>
+</html>
